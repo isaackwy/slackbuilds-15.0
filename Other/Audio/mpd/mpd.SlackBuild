@@ -92,8 +92,9 @@ else
 fi
 
 # mpd needs g++ 12 or newer (C++20). Slackware 15.0 ships gcc 11,
-# so use the gcc14 package from SlackBuilds.org when it is installed.
-if [ -f /etc/profile.d/gcc14.sh ]; then
+# so use the gcc14 package from SlackBuilds.org when it is installed
+# (which it must be since it's specified in REQUIRES)
+if [ $(/usr/bin/gcc --version |head -1 |cut -f3 -d' ') == "11.2.0" ]; then
   . /etc/profile.d/gcc14.sh
 fi
 if [ "$(g++ -dumpversion | cut -d. -f1)" -lt 12 ]; then
